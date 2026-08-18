@@ -3,6 +3,9 @@ import baseDesktop from "@/assets/Base_image_desktop.png.asset.json";
 import revealDesktop from "@/assets/Reveal_image_desktop.png.asset.json";
 import baseMobile from "@/assets/Base_image_mobile.png.asset.json";
 import revealMobile from "@/assets/Reveal_image_mobile.png.asset.json";
+import resumeAsset from "@/assets/resume.pdf.asset.json";
+
+const GITHUB_URL = "https://github.com/mohammedkashimji1";
 
 const DESKTOP_RADIUS = 235;
 const MOBILE_RADIUS = 150;
