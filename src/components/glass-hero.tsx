@@ -240,7 +240,17 @@ export default function GlassHero() {
           <a className="mk-pill mk-pill-lg" href={GITHUB_URL} target="_blank" rel="noreferrer">
             Explore my work
           </a>
-          <a className="mk-pill mk-pill-lg" href={resumeAsset.url} target="_blank" rel="noreferrer">
+          <a
+            className="mk-pill mk-pill-lg"
+            href={resumeAsset.url}
+            target="_blank"
+            rel="noreferrer"
+            download="Mohammed_Kashimji_Resume.pdf"
+            onClick={(e) => {
+              e.preventDefault();
+              window.open(new URL(resumeAsset.url, window.location.origin).href, "_blank", "noopener");
+            }}
+          >
             My Resume
           </a>
         </div>
