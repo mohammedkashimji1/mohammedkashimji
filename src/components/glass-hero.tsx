@@ -231,7 +231,7 @@ export default function GlassHero() {
       <p className="mk-tagline">
         <span>AIML Student</span>
         <span>AI &amp; GenAI Enthusiast</span>
-        <span>Turning Ideas into Intelligent Solutions</span>
+        
       </p>
 
       <div className="mk-intro">
@@ -240,7 +240,17 @@ export default function GlassHero() {
           <a className="mk-pill mk-pill-lg" href={GITHUB_URL} target="_blank" rel="noreferrer">
             Explore my work
           </a>
-          <a className="mk-pill mk-pill-lg" href={resumeAsset.url} target="_blank" rel="noreferrer">
+          <a
+            className="mk-pill mk-pill-lg"
+            href={resumeAsset.url}
+            target="_blank"
+            rel="noreferrer"
+            download="Mohammed_Kashimji_Resume.pdf"
+            onClick={(e) => {
+              e.preventDefault();
+              window.open(new URL(resumeAsset.url, window.location.origin).href, "_blank", "noopener");
+            }}
+          >
             My Resume
           </a>
         </div>
