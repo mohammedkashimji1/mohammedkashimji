@@ -398,7 +398,7 @@ body {
   margin: 0;
   display: grid;
   font-weight: 300;
-  font-size: clamp(3.2rem, 6.2vw, 6.8rem);
+  font-size: clamp(2.7rem, 5.3vw, 5.8rem);
   line-height: 0.93;
   letter-spacing: -0.085em;
   color: var(--ink);
