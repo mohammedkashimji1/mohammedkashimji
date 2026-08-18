@@ -439,6 +439,12 @@ body {
   animation: mk-up 0.9s var(--ease) both;
   animation-delay: 0.62s;
 }
+.mk-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
 .mk-intro p {
   margin: 0;
   font-size: 1rem;
