@@ -571,7 +571,7 @@ body {
     left: 1.25rem;
     width: 62%;
     max-width: 62%;
-    font-size: clamp(2.7rem, 12.5vw, 3.8rem);
+    font-size: clamp(2.3rem, 10.8vw, 3.3rem);
     line-height: 0.87;
   }
 
