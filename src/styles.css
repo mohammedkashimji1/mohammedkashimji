@@ -398,7 +398,7 @@ body {
   margin: 0;
   display: grid;
   font-weight: 300;
-  font-size: clamp(3.2rem, 6.2vw, 6.8rem);
+  font-size: clamp(2.7rem, 5.3vw, 5.8rem);
   line-height: 0.93;
   letter-spacing: -0.085em;
   color: var(--ink);
@@ -438,6 +438,12 @@ body {
   max-width: min(30rem, 70vw);
   animation: mk-up 0.9s var(--ease) both;
   animation-delay: 0.62s;
+}
+.mk-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
 }
 .mk-intro p {
   margin: 0;
@@ -571,7 +577,7 @@ body {
     left: 1.25rem;
     width: 62%;
     max-width: 62%;
-    font-size: clamp(2.7rem, 12.5vw, 3.8rem);
+    font-size: clamp(2.3rem, 10.8vw, 3.3rem);
     line-height: 0.87;
   }
 

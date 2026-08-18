@@ -3,6 +3,9 @@ import baseDesktop from "@/assets/Base_image_desktop.png.asset.json";
 import revealDesktop from "@/assets/Reveal_image_desktop.png.asset.json";
 import baseMobile from "@/assets/Base_image_mobile.png.asset.json";
 import revealMobile from "@/assets/Reveal_image_mobile.png.asset.json";
+import resumeAsset from "@/assets/resume.pdf.asset.json";
+
+const GITHUB_URL = "https://github.com/mohammedkashimji1";
 
 const DESKTOP_RADIUS = 235;
 const MOBILE_RADIUS = 150;
@@ -233,9 +236,14 @@ export default function GlassHero() {
 
       <div className="mk-intro">
         <p>Building at the intersection of Artificial Intelligence, Innovation &amp; Business</p>
-        <button type="button" className="mk-pill mk-pill-lg" onClick={() => scrollToId("work")}>
-          Explore my work
-        </button>
+        <div className="mk-intro-actions">
+          <a className="mk-pill mk-pill-lg" href={GITHUB_URL} target="_blank" rel="noreferrer">
+            Explore my work
+          </a>
+          <a className="mk-pill mk-pill-lg" href={resumeAsset.url} target="_blank" rel="noreferrer">
+            My Resume
+          </a>
+        </div>
       </div>
     </section>
   );
