@@ -231,7 +231,7 @@ export default function GlassHero() {
       <p className="mk-tagline">
         <span>AIML Student</span>
         <span>AI &amp; GenAI Enthusiast</span>
-        <span>Turning Ideas into Intelligent Solutions</span>
+        
       </p>
 
       <div className="mk-intro">
