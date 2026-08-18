@@ -233,9 +233,14 @@ export default function GlassHero() {
 
       <div className="mk-intro">
         <p>Building at the intersection of Artificial Intelligence, Innovation &amp; Business</p>
-        <button type="button" className="mk-pill mk-pill-lg" onClick={() => scrollToId("work")}>
-          Explore my work
-        </button>
+        <div className="mk-intro-actions">
+          <a className="mk-pill mk-pill-lg" href={GITHUB_URL} target="_blank" rel="noreferrer">
+            Explore my work
+          </a>
+          <a className="mk-pill mk-pill-lg" href={resumeAsset.url} target="_blank" rel="noreferrer">
+            My Resume
+          </a>
+        </div>
       </div>
     </section>
   );
