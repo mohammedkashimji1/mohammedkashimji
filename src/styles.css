@@ -254,10 +254,10 @@ body {
 .mk-grid-lines {
   position: absolute;
   inset: 0;
-  opacity: 0.5;
+  opacity: 0.12;
   background-image:
-    repeating-linear-gradient(to right, var(--tech-line) 0 1px, transparent 1px calc(100% / 12)),
-    repeating-linear-gradient(to bottom, var(--tech-line) 0 1px, transparent 1px calc(100% / 4));
+    repeating-linear-gradient(to right, color-mix(in oklab, var(--tech-line) 45%, transparent) 0 1px, transparent 1px calc(100% / 12)),
+    repeating-linear-gradient(to bottom, color-mix(in oklab, var(--tech-line) 45%, transparent) 0 1px, transparent 1px calc(100% / 4));
   background-size: 100% 100%;
 }
 
