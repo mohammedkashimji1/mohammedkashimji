@@ -151,11 +151,6 @@ export default function GlassHero() {
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "mouse") return;
       tracking.current = true;
-      try {
-        el.setPointerCapture(e.pointerId);
-      } catch {
-        /* not supported */
-      }
       setPoint(e, true);
       targetRadius.current = MOBILE_RADIUS;
     };
