@@ -182,7 +182,7 @@ body {
   isolation: isolate;
   overflow: hidden;
   min-width: 320px;
-  touch-action: none;
+  touch-action: pan-y;
   height: 100dvh;
   min-height: 42rem;
   background-color: var(--paper);
@@ -573,19 +573,26 @@ body {
   .mk-circle { width: 150vw; left: -76%; top: -8%; }
 
   .mk-headline {
-    top: 15%;
+    top: 14%;
     left: 1.25rem;
-    width: 62%;
-    max-width: 62%;
-    font-size: clamp(2.3rem, 10.8vw, 3.3rem);
-    line-height: 0.87;
+    right: 1.25rem;
+    width: auto;
+    max-width: 78%;
+    font-size: clamp(2rem, 9.6vw, 3rem);
+    line-height: 0.9;
   }
 
   .mk-tagline {
-    top: 55%;
-    bottom: auto;
+    top: auto;
+    bottom: calc(9.5rem + env(safe-area-inset-bottom));
+    left: 1.25rem;
     right: 1.25rem;
-    font-size: 0.62rem;
+    text-align: left;
+    justify-items: start;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 0.9rem;
+    font-size: 0.6rem;
   }
 
   .mk-intro {
