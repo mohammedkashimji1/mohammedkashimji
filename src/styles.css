@@ -267,9 +267,9 @@ body {
   top: -36%;
   width: min(78vw, 72rem);
   aspect-ratio: 1;
-  border: 1px solid var(--tech-line);
+  border: 1px solid color-mix(in oklab, var(--tech-line) 35%, transparent);
   border-radius: 50%;
-  opacity: 0.55;
+  opacity: 0.18;
 }
 
 /* nav */
