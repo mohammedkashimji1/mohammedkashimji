@@ -623,3 +623,52 @@ body {
   }
   .mk-project { transition: none; }
 }
+
+/* ================= FREIGHTIQ enterprise theme (scoped) ================= */
+@theme inline {
+  --color-fiq-bg: var(--fiq-bg);
+  --color-fiq-panel: var(--fiq-panel);
+  --color-fiq-panel2: var(--fiq-panel2);
+  --color-fiq-border: var(--fiq-border);
+  --color-fiq-text: var(--fiq-text);
+  --color-fiq-muted: var(--fiq-muted);
+  --color-fiq-accent: var(--fiq-accent);
+  --color-fiq-pos: var(--fiq-pos);
+  --color-fiq-warn: var(--fiq-warn);
+  --color-fiq-crit: var(--fiq-crit);
+}
+
+:root {
+  --fiq-bg: oklch(0.205 0.032 259);
+  --fiq-panel: oklch(0.253 0.031 258);
+  --fiq-panel2: oklch(0.294 0.031 257);
+  --fiq-border: oklch(0.372 0.028 256);
+  --fiq-text: oklch(0.968 0.006 248);
+  --fiq-muted: oklch(0.735 0.021 254);
+  --fiq-accent: oklch(0.755 0.108 197);
+  --fiq-pos: oklch(0.762 0.148 155);
+  --fiq-warn: oklch(0.812 0.144 79);
+  --fiq-crit: oklch(0.674 0.196 22);
+}
+
+.fiq {
+  font-family: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--fiq-bg);
+  color: var(--fiq-text);
+  font-feature-settings: "tnum" 1;
+}
+.fiq-mono {
+  font-family: "Fragment Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.fiq-num { font-variant-numeric: tabular-nums; }
+.fiq-fade { animation: fiq-fade 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes fiq-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fiq-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.fiq-scroll::-webkit-scrollbar-thumb { background: var(--fiq-border); border-radius: 8px; }
+@media print {
+  .fiq-no-print { display: none !important; }
+  .fiq { background: #fff !important; color: #111 !important; }
+}
