@@ -1,0 +1,310 @@
+// ---------------------------------------------------------------------------
+// FreightIQ seeded DEMO dataset.
+// All values are illustrative and generated for demonstration purposes.
+// Replace this module with real market / port / AIS data providers.
+// ---------------------------------------------------------------------------
+import type { Cargo, DemoScenarioId, Origin, Port, VesselClass } from "./types";
+
+export const DATA_SOURCE_LABEL = "Simulated demonstration dataset";
+
+export const VESSELS: VesselClass[] = [
+  {
+    id: "handysize",
+    name: "Handysize",
+    dwt: 35000,
+    draft: 10.0,
+    loa: 180,
+    beam: 28,
+    speedKn: 13,
+    fuelTpd: 22,
+    baseDayRate: 11500,
+    minCargo: 10000,
+    maxCargo: 33000,
+    routes: ["Indonesia → Haldia", "Indonesia → Gopalpur", "Coastal feeder"],
+  },
+  {
+    id: "supramax",
+    name: "Supramax",
+    dwt: 58000,
+    draft: 12.5,
+    loa: 199,
+    beam: 32.3,
+    speedKn: 14,
+    fuelTpd: 28,
+    baseDayRate: 14200,
+    minCargo: 30000,
+    maxCargo: 56000,
+    routes: ["Indonesia → Paradip", "Indonesia → Vizag", "Mozambique → Vizag"],
+  },
+  {
+    id: "panamax",
+    name: "Panamax",
+    dwt: 82000,
+    draft: 14.5,
+    loa: 229,
+    beam: 32.3,
+    speedKn: 14,
+    fuelTpd: 33,
+    baseDayRate: 18400,
+    minCargo: 55000,
+    maxCargo: 80000,
+    routes: ["Australia → Paradip", "US → Vizag", "Russia → Dhamra"],
+  },
+  {
+    id: "capesize",
+    name: "Capesize",
+    dwt: 180000,
+    draft: 18.2,
+    loa: 292,
+    beam: 45,
+    speedKn: 14.5,
+    fuelTpd: 45,
+    baseDayRate: 26500,
+    minCargo: 100000,
+    maxCargo: 175000,
+    routes: ["Australia → Gangavaram", "Brazil → Gangavaram", "Australia → Dhamra"],
+  },
+];
+
+export const PORTS: Port[] = [
+  {
+    id: "paradip",
+    name: "Paradip",
+    state: "Odisha",
+    maxDraft: 18.5,
+    maxLoa: 300,
+    maxBeam: 50,
+    handlingRateTpd: 32000,
+    berths: 4,
+    congestion: 0.52,
+    avgWaitDays: 2.4,
+    portCostPerCall: 168000,
+    notes: "Deep-draft coal & iron ore berths; tidal window applies above 17 m draft.",
+    lat: 20.26,
+    lon: 86.67,
+  },
+  {
+    id: "visakhapatnam",
+    name: "Visakhapatnam",
+    state: "Andhra Pradesh",
+    maxDraft: 17.0,
+    maxLoa: 285,
+    maxBeam: 45,
+    handlingRateTpd: 28000,
+    berths: 5,
+    congestion: 0.44,
+    avgWaitDays: 1.9,
+    portCostPerCall: 155000,
+    notes: "Outer harbour mechanised berths; inner harbour restricted to 12.5 m.",
+    lat: 17.69,
+    lon: 83.28,
+  },
+  {
+    id: "gangavaram",
+    name: "Gangavaram",
+    state: "Andhra Pradesh",
+    maxDraft: 21.0,
+    maxLoa: 310,
+    maxBeam: 55,
+    handlingRateTpd: 38000,
+    berths: 3,
+    congestion: 0.31,
+    avgWaitDays: 1.1,
+    portCostPerCall: 182000,
+    notes: "Deepest East Coast berths, fully mechanised, Capesize capable.",
+    lat: 17.63,
+    lon: 83.23,
+  },
+  {
+    id: "gopalpur",
+    name: "Gopalpur",
+    state: "Odisha",
+    maxDraft: 12.5,
+    maxLoa: 210,
+    maxBeam: 34,
+    handlingRateTpd: 14000,
+    berths: 2,
+    congestion: 0.37,
+    avgWaitDays: 1.6,
+    portCostPerCall: 96000,
+    notes: "Shallow-draft port; Handysize / Supramax only, lighterage for larger units.",
+    lat: 19.27,
+    lon: 84.92,
+  },
+  {
+    id: "dhamra",
+    name: "Dhamra",
+    state: "Odisha",
+    maxDraft: 18.5,
+    maxLoa: 300,
+    maxBeam: 50,
+    handlingRateTpd: 34000,
+    berths: 2,
+    congestion: 0.4,
+    avgWaitDays: 1.8,
+    portCostPerCall: 172000,
+    notes: "Deep-draft mechanised berths, limited berth count increases queue risk.",
+    lat: 20.79,
+    lon: 86.98,
+  },
+  {
+    id: "sagar",
+    name: "Sagar-Sandheads",
+    state: "West Bengal",
+    maxDraft: 14.0,
+    maxLoa: 250,
+    maxBeam: 40,
+    handlingRateTpd: 11000,
+    berths: 2,
+    congestion: 0.63,
+    avgWaitDays: 3.6,
+    portCostPerCall: 118000,
+    notes: "Mid-stream lighterage anchorage; slow discharge, weather sensitive.",
+    lat: 21.15,
+    lon: 88.05,
+  },
+  {
+    id: "haldia",
+    name: "Haldia",
+    state: "West Bengal",
+    maxDraft: 8.5,
+    maxLoa: 215,
+    maxBeam: 32,
+    handlingRateTpd: 12000,
+    berths: 3,
+    congestion: 0.71,
+    avgWaitDays: 4.2,
+    portCostPerCall: 104000,
+    notes: "Riverine port, hard draft limit and strong tidal restrictions.",
+    lat: 22.03,
+    lon: 88.09,
+  },
+];
+
+export const ORIGINS: Origin[] = [
+  {
+    id: "australia",
+    name: "Australia",
+    loadPorts: "Newcastle / Hay Point / Port Hedland",
+    distanceNm: 5150,
+    commodity: ["coal", "iron-ore", "bauxite"],
+    portCostPerCall: 145000,
+  },
+  {
+    id: "indonesia",
+    name: "Indonesia",
+    loadPorts: "Kalimantan / Samarinda",
+    distanceNm: 2650,
+    commodity: ["coal", "bauxite"],
+    portCostPerCall: 92000,
+  },
+  {
+    id: "us",
+    name: "United States",
+    loadPorts: "Baltimore / New Orleans",
+    distanceNm: 9800,
+    commodity: ["coal", "grain", "fertilizer"],
+    portCostPerCall: 210000,
+  },
+  {
+    id: "mozambique",
+    name: "Mozambique",
+    loadPorts: "Beira / Maputo",
+    distanceNm: 4300,
+    commodity: ["coal", "iron-ore"],
+    portCostPerCall: 128000,
+  },
+  {
+    id: "russia",
+    name: "Russia",
+    loadPorts: "Vostochny / Murmansk",
+    distanceNm: 6400,
+    commodity: ["coal", "fertilizer", "grain"],
+    portCostPerCall: 156000,
+  },
+];
+
+export const CARGOES: Cargo[] = [
+  { id: "coal", name: "Thermal Coal", stowage: "0.79 m³/MT", seasonalPeak: "Apr–Jun (pre-monsoon stocking)" },
+  { id: "iron-ore", name: "Iron Ore", stowage: "0.38 m³/MT", seasonalPeak: "Oct–Jan" },
+  { id: "bauxite", name: "Bauxite", stowage: "0.63 m³/MT", seasonalPeak: "Nov–Mar" },
+  { id: "fertilizer", name: "Fertilizer (Bulk)", stowage: "1.05 m³/MT", seasonalPeak: "May–Aug" },
+  { id: "grain", name: "Grain", stowage: "1.30 m³/MT", seasonalPeak: "Sep–Dec" },
+];
+
+export const DEMO_SCENARIOS: {
+  id: DemoScenarioId;
+  name: string;
+  description: string;
+  drift: number;
+  vol: number;
+  congestion: number;
+  availability: number;
+  confidence: number;
+}[] = [
+  {
+    id: "falling",
+    name: "Falling freight market",
+    description: "Softening demand and rising tonnage supply pull rates lower over the next 3 weeks.",
+    drift: -0.085,
+    vol: 0.9,
+    congestion: 1,
+    availability: 1.15,
+    confidence: 84,
+  },
+  {
+    id: "congestion",
+    name: "Port congestion spike",
+    description: "East Coast discharge queues lengthen sharply, raising effective voyage cost.",
+    drift: 0.02,
+    vol: 1.05,
+    congestion: 1.45,
+    availability: 1,
+    confidence: 76,
+  },
+  {
+    id: "shortage",
+    name: "Vessel shortage",
+    description: "Tight tonnage lists in the Pacific push owners' ideas higher.",
+    drift: 0.075,
+    vol: 1.1,
+    congestion: 1.05,
+    availability: 0.62,
+    confidence: 71,
+  },
+  {
+    id: "volatile",
+    name: "High volatility",
+    description: "Whipsawing sentiment; direction unclear and confidence deteriorates.",
+    drift: 0.01,
+    vol: 2.1,
+    congestion: 1.1,
+    availability: 0.9,
+    confidence: 52,
+  },
+  {
+    id: "stable",
+    name: "Stable market / contract opportunity",
+    description: "Low volatility with steady cargo programme — favourable for multi-voyage cover.",
+    drift: 0.005,
+    vol: 0.45,
+    congestion: 0.9,
+    availability: 1.05,
+    confidence: 88,
+  },
+];
+
+export const vesselById = (id: string) => VESSELS.find((v) => v.id === id)!;
+export const portById = (id: string) => PORTS.find((p) => p.id === id)!;
+export const originById = (id: string) => ORIGINS.find((o) => o.id === id)!;
+export const cargoById = (id: string) => CARGOES.find((c) => c.id === id)!;
+
+export const ROUTE_PRESETS: { origin: Origin["id"]; destination: Port["id"] }[] = [
+  { origin: "australia", destination: "paradip" },
+  { origin: "australia", destination: "visakhapatnam" },
+  { origin: "indonesia", destination: "paradip" },
+  { origin: "indonesia", destination: "gangavaram" },
+  { origin: "us", destination: "visakhapatnam" },
+  { origin: "mozambique", destination: "dhamra" },
+  { origin: "russia", destination: "paradip" },
+];
