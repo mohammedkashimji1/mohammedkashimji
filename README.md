@@ -1,5 +1,7 @@
 # Kashimji AI Portfolio
 
+[**View my current portfolio ↗**](https://mohammed-kashimji.vercel.app/) · [Interactive project demos](https://mohammedkashimji1.github.io/projects/)
+
 Build a premium, full-screen personal portfolio website using the latest Next.js (App Router), React, TypeScript, and Tailwind CSS.
 
 IMPORTANT: This is an update to an existing portfolio concept. Preserve the existing visual identity, hero design, image assets, cursor/touch liquid-glass reveal interaction, typography, colors, spacing, and overall premium editorial/future-technology aesthetic unless explicitly changed below.
